@@ -1,0 +1,12 @@
+.terraform/
+
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+.terraform.tfstate.lock.info
+
+crash.log
+crash.*.log
+*.secret.tfvars
