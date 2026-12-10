@@ -1,14 +1,14 @@
 module "argocd" {
   source = "../../modules/argocd"
 
-  release_name  = "argocd"
-  namespace     = "argocd"
-  chart_version = "10.19.0"
+  release_name  = var.argocd_release_name
+  namespace     = var.argocd_namespace
+  chart_version = var.argocd_chart_version
 
   helm_values = [
     file("${path.module}/values.yaml")
   ]
 
-  create_namespace = true
-  timeout          = 600
+  create_namespace = var.argocd_create_namespace
+  timeout          = var.argocd_timeout
 }
