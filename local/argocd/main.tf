@@ -1,23 +1,14 @@
-resource "helm_release" "argocd" {
-  name       = "argocd"
-  namespace  = "argocd"
-  repository = "https://argoproj.github.io/argo-helm"
-  chart      = "argo-cd"
-  version    = "10.19.0"
+module "argocd" {
+  source = "../../modules/argocd"
 
-  create_namespace = true
+  release_name  = "argocd"
+  namespace     = "argocd"
+  chart_version = "10.19.0"
 
-  values = [
+  helm_values = [
     file("${path.module}/values.yaml")
   ]
 
-  wait    = true
-  timeout = 600
-
-  #reject terraform plans involving destruction or replacesment of this release
-  #while lifecycle rule remains configured.
-  #It does not prevent in-place Helm upgrades
-  lifecycle {
-  prevent_destroy = true
-  }
+  create_namespace = true
+  timeout          = 600
 }
